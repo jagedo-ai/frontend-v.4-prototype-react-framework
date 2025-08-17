@@ -1,0 +1,119 @@
+/* Hero.css */
+.hero {
+  background: #f7f8fa;
+  padding: 7rem 1rem 12rem; /* big breathing room top & bottom */
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #00007a;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: #444;
+  margin-bottom: 3rem; /* extra spacing below subtitle */
+}
+
+.hero-cta {
+  margin-bottom: 3.5rem; /* separates Get App button from roles */
+}
+
+.btn-cta {
+  font-size: 1.2rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  background: #00007a;
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+  background: #3bb33b;
+  color: #fff;
+}
+
+/* Role buttons */
+.hero-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.role-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid #00007a;
+  background: white;
+  padding: 0.85rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 600;
+  color: #00007a;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.role-btn .role-icon {
+  color: #3bb33b; /* green icons */
+  font-size: 1.25rem;
+}
+
+.role-btn:hover {
+  background: #00007a;
+  color: #fff;
+}
+
+.role-btn:hover .role-icon {
+  color: #fff;
+}
+
+/* Push down the How It Works section */
+section#howitworks {
+  margin-top: 10rem; /* ensures only header shows at fold */
+}
+
+section#howitworks .howitworks-content {
+  margin-top: 4rem; /* pushes steps further down */
+}
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+  .hero {
+    padding: 5rem 1rem 8rem; /* reduce padding for small devices */
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-roles {
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .role-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem 1.2rem;
+  }
+}
+
+

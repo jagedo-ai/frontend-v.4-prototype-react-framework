@@ -1,0 +1,38 @@
+.getapp {
+  padding: 4rem 1.25rem;
+  text-align: center;
+  background: linear-gradient(135deg, #00007a 0%, #3bb33b 100%);
+  color: #fff;
+}
+
+.getapp-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.getapp-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.getapp-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.store-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.store-badge {
+  height: 55px;
+  transition: transform 0.25s ease;
+}
+
+.store-badge:hover {
+  transform: scale(1.05);
+}
