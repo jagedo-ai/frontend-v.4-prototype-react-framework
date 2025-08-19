@@ -1,13 +1,17 @@
-/* Hero.css */
+/* =========================
+   HERO
+========================= */
 .hero {
   background: #f7f8fa;
-  padding: 7rem 1rem 12rem; /* big breathing room top & bottom */
+  padding: 7rem 1rem 10rem;
   text-align: center;
 }
 
 .hero-inner {
-  max-width: 950px;
+  /* ✅ keeps layout consistent on ultra-wide screens */
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 1rem;
 }
 
 .hero-title {
@@ -21,99 +25,164 @@
 .hero-subtitle {
   font-size: 1.3rem;
   color: #444;
-  margin-bottom: 3rem; /* extra spacing below subtitle */
+  margin-bottom: 2.5rem;
 }
 
 .hero-cta {
-  margin-bottom: 3.5rem; /* separates Get App button from roles */
+  margin-bottom: 2.5rem;
 }
 
 .btn-cta {
   font-size: 1.2rem;
-  padding: 0.9rem 2.2rem;
-  border-radius: 50px;
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
   background: #00007a;
   color: #fff;
   font-weight: 600;
+  border: none;
+  cursor: pointer;
   transition: all 0.3s ease;
 }
+.btn-cta:hover { background: #3bb33b; }
+.btn-cta.active { background: #3bb33b; color: #fff; }
 
-.btn-cta:hover {
-  background: #3bb33b;
-  color: #fff;
-}
-
-/* Role buttons */
+/* =========================
+   ROLE BUTTONS
+========================= */
 .hero-roles {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
   justify-content: center;
-  margin-top: 2.5rem;
+  gap: 1rem;
+
+  /* ✅ space above & below, and extra space before chatbox */
+  margin: 2rem 0 3rem;
 }
 
 .role-btn {
+  /* ✅ equal width on desktops/large screens */
+  flex: 0 1 180px;
+
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.6rem;
+
+  padding: 0.9rem 1.2rem;
+  background: #fff;
   border: 2px solid #00007a;
-  background: white;
-  padding: 0.85rem 1.4rem;
-  border-radius: 50px;
+  border-radius: 8px;
+
   font-weight: 600;
+  font-size: 1rem;
   color: #00007a;
+
   transition: all 0.3s ease;
   cursor: pointer;
+  text-align: center;
 }
 
 .role-btn .role-icon {
-  color: #3bb33b; /* green icons */
-  font-size: 1.25rem;
+  color: #3bb33b;
+  font-size: 1.2rem;
 }
 
-.role-btn:hover {
+.role-btn:hover { background: #00007a; color: #fff; }
+.role-btn:hover .role-icon { color: #fff; }
+
+/* =========================
+   ANIMATIONS
+========================= */
+.fade-in { animation: fadeIn 0.6s ease-in-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   AI CHATBOX
+========================= */
+.ai-chatbox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 18px;
+  padding: 0.8rem 1rem;
+  width: 100%;
+  max-width: 650px;
+
+  /* ✅ guaranteed gap from role buttons */
+  margin: 3rem auto 0;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.chat-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  padding: 0.6rem;
+}
+
+.chat-submit {
+  border: none;
   background: #00007a;
   color: #fff;
+  font-size: 1.2rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.chat-submit:hover { background: #3bb33b; }
+
+.slide-up { animation: slideUp 0.7s ease-in-out; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.role-btn:hover .role-icon {
-  color: #fff;
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+  .hero-title { font-size: 2.6rem; }
 }
 
-/* Push down the How It Works section */
-section#howitworks {
-  margin-top: 10rem; /* ensures only header shows at fold */
-}
-
-section#howitworks .howitworks-content {
-  margin-top: 4rem; /* pushes steps further down */
-}
-
-/* Mobile tweaks */
 @media (max-width: 768px) {
-  .hero {
-    padding: 5rem 1rem 8rem; /* reduce padding for small devices */
-  }
+  .hero { padding: 5rem 1rem 6rem; }
 
-  .hero-title {
-    font-size: 2.2rem;
-  }
+  .hero-title { font-size: 2.2rem; }
+  .hero-subtitle { font-size: 1.05rem; margin-bottom: 2rem; }
 
-  .hero-subtitle {
-    font-size: 1.05rem;
-    margin-bottom: 2.2rem;
-  }
+  .btn-cta { width: auto; padding: 1rem 2rem; }
 
   .hero-roles {
-    gap: 1rem;
-    margin-top: 1.5rem;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 2rem 0 2.25rem; /* keep spacing on mobile as well */
   }
 
+  /* two per row, but still tidy */
   .role-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 0.9rem 1.2rem;
+    flex: 0 1 45%;
+    max-width: 220px;
+  }
+
+  .ai-chatbox {
+    max-width: 100%;
+    margin-top: 2rem; /* still a clear gap on mobile */
   }
 }
 
-
+@media (max-width: 480px) {
+  .role-btn {
+    flex: 0 1 140px;
+    max-width: 160px;
+    font-size: 0.9rem;
+    padding: 0.7rem 1rem;
+  }
+}
