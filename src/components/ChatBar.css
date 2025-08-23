@@ -1,0 +1,91 @@
+/* =========================
+   ChatBar
+========================= */
+.jg-chatwrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 850px;
+  margin: 2.5rem auto 0;
+  padding: 0 1rem;
+}
+
+.jg-input-surface {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 18px;
+  padding: 1rem;
+  min-height: 160px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  gap: 0.8rem;
+}
+
+/* Text area */
+.jg-textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #333;
+  padding: 0.2rem 0;
+  width: 100%;
+  min-height: 100px;
+}
+
+/* Left (+) button */
+.jg-attachbtn {
+  border: none;
+  background: transparent;
+  color: #555;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.15s ease;
+  align-self: flex-end; /* pin to bottom */
+}
+.jg-attachbtn:hover { color: #00007a; }
+.jg-attachbtn:active { transform: scale(0.96); }
+
+/* Right (➤) button */
+.jg-sendbtn {
+  border: none;
+  background: #00007a;
+  color: #fff;
+  font-size: 1.2rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.15s ease;
+  align-self: flex-end; /* pin to bottom */
+}
+.jg-sendbtn:hover { background: #3bb33b; }
+.jg-sendbtn:active { transform: translateY(1px); }
+.jg-sendbtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Animation */
+.slide-up {
+  animation: slideUp 0.7s ease-in-out;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .jg-input-surface {
+    padding: 0.85rem;
+    min-height: 140px;
+  }
+  .jg-attachbtn, .jg-sendbtn {
+    font-size: 1.1rem;
+  }
+}

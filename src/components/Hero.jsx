@@ -1,10 +1,29 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaUser, FaTools, FaUserTie, FaHardHat, FaStore } from "react-icons/fa";
-import { FaArrowUp } from "react-icons/fa6";
+import ChatBar from "./ChatBar";
 import "./Hero.css";
 
 export default function Hero() {
   const [showRoles, setShowRoles] = useState(false);
+  const navigate = useNavigate();
+
+  // Send the message from the AI bar (hook up to your API later)
+  async function handleChatSubmit(text) {
+    console.log("JaGedo AI prompt:", text);
+  }
+
+  // Navigate to signup with optional role query
+  function goSignup(role) {
+    const qs = role ? `?role=${encodeURIComponent(role)}` : "";
+    navigate(`/signup${qs}`);
+  }
+
+  // First click reveals roles; second click goes to /signup
+  function handleCtaClick() {
+    if (!showRoles) setShowRoles(true);
+    else goSignup(); // no role -> plain /signup
+  }
 
   return (
     <section className="hero">
@@ -17,7 +36,9 @@ export default function Hero() {
         <div className="hero-cta">
           <button
             className={`btn-cta ${showRoles ? "active" : ""}`}
-            onClick={() => setShowRoles(true)}
+            onClick={handleCtaClick}
+            aria-expanded={showRoles}
+            aria-controls="hero-roles"
           >
             Sign up for free!
           </button>
@@ -26,41 +47,32 @@ export default function Hero() {
         {/* Roles with icons (appear after CTA click) */}
         {showRoles && (
           <div
+            id="hero-roles"
             className="hero-roles fade-in"
             role="tablist"
             aria-label="Choose your role"
           >
-            <button className="role-btn">
+            <button className="role-btn" onClick={() => goSignup("customer")}>
               <FaUser className="role-icon" /> Customer
             </button>
-            <button className="role-btn">
+            <button className="role-btn" onClick={() => goSignup("fundi")}>
               <FaTools className="role-icon" /> Fundi
             </button>
-            <button className="role-btn">
+            <button className="role-btn" onClick={() => goSignup("professional")}>
               <FaUserTie className="role-icon" /> Professional
             </button>
-            <button className="role-btn">
+            <button className="role-btn" onClick={() => goSignup("contractor")}>
               <FaHardHat className="role-icon" /> Contractor
             </button>
-            <button className="role-btn">
+            <button className="role-btn" onClick={() => goSignup("hardware")}>
               <FaStore className="role-icon" /> Hardware
             </button>
           </div>
         )}
 
-        {/* AI Chatbox */}
-        <div className="ai-chatbox slide-up">
-          <input
-            type="text"
-            className="chat-input"
-            placeholder="Ask JaGedo AI to help you build..."
-          />
-          <button className="chat-submit">
-            <FaArrowUp />
-          </button>
-        </div>
+        {/* Lovable-style AI Chat Bar */}
+        <ChatBar onSubmit={handleChatSubmit} />
       </div>
     </section>
   );
 }
-

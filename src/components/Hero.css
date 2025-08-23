@@ -8,7 +8,7 @@
 }
 
 .hero-inner {
-  /* ✅ keeps layout consistent on ultra-wide screens */
+  /* keeps layout consistent on ultra-wide screens */
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1rem;
@@ -55,12 +55,12 @@
   justify-content: center;
   gap: 1rem;
 
-  /* ✅ space above & below, and extra space before chatbox */
+  /* space above & below, and extra space before chatbar */
   margin: 2rem 0 3rem;
 }
 
 .role-btn {
-  /* ✅ equal width on desktops/large screens */
+  /* equal width on desktops/large screens */
   flex: 0 1 180px;
 
   display: flex;
@@ -100,52 +100,6 @@
 }
 
 /* =========================
-   AI CHATBOX
-========================= */
-.ai-chatbox {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
-  border: 2px solid #ddd;
-  border-radius: 18px;
-  padding: 0.8rem 1rem;
-  width: 100%;
-  max-width: 650px;
-
-  /* ✅ guaranteed gap from role buttons */
-  margin: 3rem auto 0;
-
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-}
-
-.chat-input {
-  flex: 1;
-  border: none;
-  outline: none;
-  font-size: 1rem;
-  padding: 0.6rem;
-}
-
-.chat-submit {
-  border: none;
-  background: #00007a;
-  color: #fff;
-  font-size: 1.2rem;
-  padding: 0.6rem 1rem;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-.chat-submit:hover { background: #3bb33b; }
-
-.slide-up { animation: slideUp 0.7s ease-in-out; }
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* =========================
    RESPONSIVE
 ========================= */
 @media (max-width: 1024px) {
@@ -170,11 +124,6 @@
   .role-btn {
     flex: 0 1 45%;
     max-width: 220px;
-  }
-
-  .ai-chatbox {
-    max-width: 100%;
-    margin-top: 2rem; /* still a clear gap on mobile */
   }
 }
 
